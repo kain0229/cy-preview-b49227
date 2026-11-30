@@ -1,0 +1,8 @@
+글꼴 출처
+- 글꼴: SUIT Variable (가변 굵기 100~900)
+- 파일: SUIT-Variable.woff2 (624,536바이트, sha256 앞 16자리 aa894a204d5a6fba)
+- 배포처: SUIT 공식 저장소 https://github.com/sun-typeface/SUIT
+- 받은 판: v2.0.5 (배포일 2024-07-24), 받은 파일 SUIT-Variable-woff2.zip
+  https://github.com/sun-typeface/SUIT/releases/download/v2.0.5/SUIT-Variable-woff2.zip
+- 받은 날: 2026-11-24
+- 사용 허락: SIL Open Font License 1.1 (같은 폴더 SUIT-LICENSE.txt, 배포 파일 그대로)
