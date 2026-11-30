@@ -196,33 +196,19 @@
   /* ---------- 섹션별 장치 ---------- */
   function initHero() {
     var hero = $('.hero'), halves = $$('.hero__half'), vids = $$('.hero__video');
-    var pauseBtn = $('.hero__pause'), paused = false;
+    var pauseBtn = $('.hero__pause');
     requestAnimationFrame(function () { hero.classList.add('is-go'); });
 
+    // v1.8: 처음에는 두 쪽 모두 정지 화면, 마우스를 올린 쪽 영상만 재생(자동 재생 없음 -> 멈춤 단추 필요 없음)
+    if (pauseBtn) pauseBtn.hidden = true;
     if (!RM && !isMobile()) {
-      var ready = 0;
       vids.forEach(function (v) {
         v.src = v.getAttribute('data-src');
-        v.addEventListener('canplay', function once() {
-          v.removeEventListener('canplay', once);
-          ready++;
-          if (ready === vids.length && !paused) {
-            setTimeout(function () {
-              vids.forEach(function (x) { var p = x.play(); if (p && p.catch) p.catch(function () {}); x.classList.add('is-ready'); });
-            }, 600);
-          }
-        });
+        v.preload = 'auto';
+        v.addEventListener('canplay', function once() { v.removeEventListener('canplay', once); v.classList.add('is-ready'); });
         v.load();
       });
-    } else { pauseBtn.hidden = true; }
-
-    pauseBtn.addEventListener('click', function () {
-      paused = !paused;
-      vids.forEach(function (v) { if (paused) v.pause(); else if (v.classList.contains('is-ready')) v.play(); });
-      pauseBtn.setAttribute('aria-pressed', String(paused));
-      pauseBtn.querySelector('span').textContent = paused ? '영상 재생' : '영상 멈춤';
-      pauseBtn.querySelector('use').setAttribute('href', paused ? '#i-play' : '#i-pause');
-    });
+    }
 
     // 한쪽에 마우스/초점이 가면 그쪽이 60%로 넓어짐
     function focusSide(side) {
@@ -232,7 +218,7 @@
         var other = side && h.getAttribute('data-side') !== side;
         h.classList.toggle('is-dim', !!other);
         var v = $('video', h);
-        if (v && v.classList.contains('is-ready') && !paused) { if (other) v.pause(); else v.play(); }
+        if (v && v.src) { if (side && !other) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); }
       });
     }
     halves.forEach(function (h) {
@@ -356,7 +342,7 @@
       tl.fromTo(veil, { opacity: .5 }, { opacity: 1, ease: 'none', duration: .6 }, 0)
         .fromTo(img, { clipPath: 'inset(9% 14% 9% 14% round 8px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', duration: .6 }, 0)
         .fromTo($('img', img), { scale: 1.12 }, { scale: 1, ease: 'none', duration: .6 }, 0)
-        .to(then, { opacity: 1, y: 0, duration: .15 }, .75)
+        .to(then, { opacity: 1, y: 0, duration: .15 }, .3)
         .to({}, { duration: .05 });
     }
 

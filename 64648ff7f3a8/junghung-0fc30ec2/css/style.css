@@ -943,3 +943,33 @@ section[id]{scroll-margin-top:64px}
   .hero__half--l .hero__media::after{background:linear-gradient(180deg,rgba(12,15,19,.72) 0,rgba(12,15,19,.35) 50%,rgba(12,15,19,.75) 100%)}
   .hero__half--r .hero__media::after{background:linear-gradient(180deg,rgba(12,15,19,.75) 0,rgba(12,15,19,.3) 45%,rgba(12,15,19,.75) 100%)}
 }
+/* 첫 화면 왼쪽(물류) 사진: 마우스를 올리면 사진이 확 다가오고 밝아짐, 오른쪽은 더 어두워짐(글자는 움직이지 않음) */
+@media (hover:hover) and (min-width:1100px){
+  .hero__half--l .hero__media{transform-origin:40% 55%;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .6s ease}
+  .hero__half--l .hero__media::after{transition:background-color .5s,opacity .6s ease}
+  .hero__half--l:hover .hero__media,.hero__half--l:focus-within .hero__media{transform:scale(1.16);filter:saturate(1.12) contrast(1.12) brightness(1.04)}
+  .hero__half--l:hover .hero__media::after,.hero__half--l:focus-within .hero__media::after{background:linear-gradient(180deg,rgba(12,15,19,.8) 0,rgba(12,15,19,.35) 12%,rgba(12,15,19,0) 24%,rgba(12,15,19,0) 50%,rgba(12,15,19,.88) 100%),rgba(18,22,28,.18)}
+  .hero__half--r.is-dim .hero__media::after{background-color:rgba(12,15,19,.78)}
+}
+@media (prefers-reduced-motion:reduce){.hero__half--l .hero__media{transition:none}.hero__half--l:hover .hero__media{transform:none}}
+/* 문 장면 "그래서 ~ 현장을 이렇게 돌립니다": 첫 화면 "물류 현장 보기" 단추와 같은 모양(테두리 단추)으로 통일 */
+.door__then.btn{margin-top:44px;padding:0 28px;border:2px solid var(--y-500);border-radius:4px;background:rgba(12,15,19,.35);font-size:18px;font-weight:700;color:var(--ink-100)}
+.door__then.btn:hover,.door__then.btn:focus-visible{background:var(--y-500);color:var(--on-y)}
+.door__then.btn svg{width:18px;height:18px;color:currentColor}
+.door__then.btn:hover svg{transform:translateY(3px)}
+@media (max-width:768px){.door__then.btn{margin-top:32px;height:56px;padding:0 22px;font-size:16px}}
+/* 첫 화면 끊김 줄이기(v1.8):
+   1) 실시간 색 보정(filter)을 빼고 영상/사진 파일에 미리 넣음
+   2) 사진/영상 크기를 넓어진 폭(60%) 기준으로 고정 -> 폭이 바뀌어도 영상 크기를 다시 계산하지 않고 가려지는 부분만 바뀜
+   3) 마우스를 올렸을 때 확대는 영상에만 transform으로(그래픽 카드가 처리) */
+.hero__media,.hero__half--l:hover .hero__media,.hero__half--l:focus-within .hero__media{filter:none}
+@media (min-width:1100px){
+  .hero__media{left:50%;right:auto;width:60vw;transform:translateX(-50%)}
+  .hero__media img,.hero__media video{will-change:transform;transform:translateZ(0)}
+  .hero__half--l .hero__media{transition:none}
+  .hero__half--l:hover .hero__media,.hero__half--l:focus-within .hero__media{transform:translateX(-50%)}
+  .hero__half--l .hero__media video,.hero__half--l .hero__media img{transform-origin:40% 55%;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .hero__half--l:hover .hero__media video,.hero__half--l:hover .hero__media img,.hero__half--l:focus-within .hero__media video{transform:scale(1.16)}
+}
+@media (prefers-reduced-motion:reduce){.hero__half--l:hover .hero__media video,.hero__half--l:hover .hero__media img{transform:none}}
+.hero__pause[hidden]{display:none}
