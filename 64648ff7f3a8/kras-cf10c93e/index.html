@@ -2088,6 +2088,12 @@ html body #features .tabs__btn::before { left: 16px; right: 16px; bottom: 6px; h
 html body #features .tabs__btn[aria-selected="true"]::after { transform: scaleX(0); }
 html body #features .tabs.is-run .tabs__btn[aria-selected="true"]::after { transform: scaleX(1); }
 :root { --tab-run-track: rgba(255, 255, 255, .45); }
+
+
+.gnb { gap: 12px; }
+.gnb a { font-size: 18px; font-weight: 700; padding-left: 16px; padding-right: 16px; }
+.gnb a[aria-current="true"]::after { left: 16px; right: 16px; }
+@media (max-width: 1180px) { .gnb { gap: 4px; } .gnb a { font-size: 17px; padding-left: 12px; padding-right: 12px; } .gnb a[aria-current="true"]::after { left: 12px; right: 12px; } }
 </style>
 </head>
 <body>
